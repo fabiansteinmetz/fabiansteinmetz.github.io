@@ -8,12 +8,11 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --font-sans: 'IBM Plex Sans', sans-serif;
-            --font-serif: 'IBM Plex Serif', serif;
+            --font-sans: 'DM Sans', sans-serif;
             --font-mono: 'IBM Plex Mono', monospace;
         }
 
@@ -30,48 +29,50 @@
             background: #fff;
         }
 
-        /* Navigation */
-        .navbar {
-            border-bottom: 1px solid #ddd;
-            background: #fff;
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1.75rem;
             position: sticky;
             top: 0;
             z-index: 100;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
         }
 
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #000;
-            text-decoration: none;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-link {
+        .tab {
             font-family: var(--font-mono);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #666;
             text-decoration: none;
+            padding: 0.8rem 0;
+            margin-bottom: -1px;
+            border-bottom: 2px solid transparent;
             transition: color 0.2s;
         }
 
-        .nav-link:hover {
+        .tab:hover,
+        .tab[aria-current] {
             color: #000;
+        }
+
+        .tab[aria-current] {
+            border-bottom-color: #000;
+        }
+
+        /* With JavaScript on, only the selected tab's section shows,
+           and the tab itself serves as the visible heading */
+        .js .panel:not(.active) {
+            display: none;
+        }
+
+        .js .panel > .section-title {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
         }
 
         /* Container */
@@ -127,39 +128,42 @@
         }
 
         /* Profile Section */
-        .profile-section {
-            text-align: center;
-            margin-bottom: 4rem;
-            padding-bottom: 3rem;
-            border-bottom: 2px solid #000;
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            margin-bottom: 1.5rem;
         }
 
         .profile-pic {
-            width: 200px;
-            height: 160px;
-            border-radius: 0%;
+            width: 132px;
+            height: 176px;
             object-fit: cover;
-            margin-bottom: 1.5rem;
-            border: 1.5px solid #000;
+            border: 1px solid #000;
+            flex-shrink: 0;
         }
 
-        .profile-section h1 {
-            font-family: var(--font-serif);
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+        .profile-name {
+            flex: 1;
+        }
+
+        .profile-name h1 {
+            font-family: var(--font-sans);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
         }
 
         .role-title {
             font-family: var(--font-mono);
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: #666;
-            margin-bottom: 1.5rem;
+            margin-top: 0.25rem;
         }
 
         .bio-content {
-            max-width: 650px;
-            margin: 0 auto 1.5rem;
-            text-align: left;
+            margin-top: 0.9rem;
         }
 
         .bio-content p {
@@ -168,32 +172,24 @@
             color: #333;
         }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
+        .bio-content strong {
+            font-weight: 600;
         }
 
-        .social-link {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
+        .bio-content a {
             color: #000;
             text-decoration: none;
-            border-bottom: 1px solid #ccc;
-            transition: all 0.2s;
-            padding-bottom: 2px;
+            border-bottom: 1px solid #999;
         }
 
-        .social-link:hover {
-            border-bottom: 1px solid #000;
+        .bio-content a:hover {
+            border-bottom-color: #000;
             background-color: #f0f0f0;
         }
 
         /* Section Titles */
         .section-title {
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.3rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -214,147 +210,227 @@
             margin-left: 0rem;
         }
         
-        /* Project Grid */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .project-card {
-            border: 1px solid #eee;
-            background: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .project-card:hover {
-            border-color: #999;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .image-container {
-            height: 180px;
-            width: 100%;
-            overflow: hidden;
-            border-bottom: 1px solid #eee;
-            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        /* Projects: compact rows that open on click */
+        .project {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .project:first-child {
+            padding-top: 0;
         }
 
         .project-img {
-            width: 100%;
-            height: 100%;
+            width: 150px;
+            height: 96px;
             object-fit: cover;
-            filter: grayscale(100%);  /* ADD THIS LINE */
-            transition: filter 0.3s, transform 0.3s, opacity 0.3s;  /* ADD filter to transition */
-            opacity: 0.9;
+            flex-shrink: 0;
+            border: 1px solid #eee;
+            cursor: pointer;
         }
 
-        .project-card:hover .project-img {
-            filter: grayscale(0%);  /* ADD THIS LINE */
-            transform: scale(1.02);
-            opacity: 1;
-        }        
-
-        .card-content {
-            padding: 1.2rem;
+        .project:has(details[open]) .project-img {
+            width: 300px;
+            height: auto;
         }
 
-        .project-card h3 {
-            font-family: var(--font-sans);
+        .project-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project summary {
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+            padding-right: 2rem;
+        }
+
+        .project summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .project summary::after {
+            content: "+";
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-family: var(--font-mono);
+            color: #666;
+        }
+
+        .project details[open] summary::after {
+            content: "\2212";
+        }
+
+        .project h3 {
             font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 0.6rem;
-            line-height: 1.3;
+            line-height: 1.35;
             color: #000;
+        }
+
+        .project-tagline {
+            text-wrap: balance;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #444;
+            margin-top: 0.15rem;
+        }
+
+        .project-more {
+            font-size: 0.9rem;
+            color: #333;
+            padding-top: 0.8rem;
+        }
+
+        .project-methods {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 0.7rem;
+        }
+
+        .project-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem 1.1rem;
+            margin-top: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
         }
 
         .project-meta {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
             color: #666;
-            margin-bottom: 0.8rem;
-            display: block;
-        }
-
-        .project-desc {
-            font-size: 0.85rem;
-            color: #333;
-            line-height: 1.5;
-            margin-bottom: 0.8rem;
-        }
-
-        .methods-section {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: #444;
-            background: #f8f8f8;
-            padding: 0.8rem;
-            margin-top: 0.8rem;
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-            border-left: 2px solid #ddd;
-        }
-
-        .methods-section strong {
-            color: #000;
-        }
-
-        .project-links {
-            margin-top: 0.2rem;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            padding-top: 1rem;
         }
 
         .text-link {
             color: #000;
             text-decoration: none;
-            margin-right: 1rem;
             border-bottom: 1px solid #ccc;
-            transition: all 0.2s;
         }
 
         .text-link:hover {
-            border-bottom: 1px solid #000;
+            border-bottom-color: #000;
             background-color: #f0f0f0;
         }
 
-        /* Research Papers */
-        .research-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-bottom: 3rem;
+        /* Featured projects in a grid, the rest as a plain list.
+           To feature a project, add "featured" to its class and move it up. */
+        .project-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-flow: dense;
+            gap: 0 2.5rem;
         }
 
-        .research-item {
-            border-left: 3px solid #000;
-            padding-left: 1.5rem;
-        }
-
-        .research-item h3 {
-            font-size: 1.05rem;
+        .group {
+            grid-column: 1 / -1;
+            font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 0.4rem;
+            margin: 0.8rem 0 0.4rem;
         }
 
-        .research-item .meta {
+        .project-tags {
             font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: #666;
-            margin-bottom: 0.3rem;
-            display: block;
-        }
-
-        .research-item p {
-            font-size: 0.95rem;
-            color: #333;
+            font-size: 0.75rem;
             line-height: 1.6;
             margin-top: 0.5rem;
+        }
+
+        .institution {
+            display: block;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .skills {
+            display: block;
+            color: #666;
+        }
+
+        .featured {
+            flex-direction: column;
+            gap: 0.9rem;
+            border: 0;
+            padding: 0 0 2.4rem;
+        }
+
+        .featured .project-img {
+            width: 100%;
+            height: 210px;
+        }
+
+        .featured .project-body {
+            width: 100%;
+        }
+
+        .project:not(.featured) {
+            grid-column: 1 / -1;
+            padding: 0.9rem 0;
+        }
+
+        .project:not(.featured):not(:has(details[open])) .project-img,
+        .project:not(:has(details[open])) .project-foot {
+            display: none;
+        }
+
+        /* Closed list rows: title on the left, institution and skills on the right */
+        .project:not(.featured) details:not([open]) summary {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            column-gap: 2rem;
+        }
+
+        .project:not(.featured) details:not([open]) .project-tags {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            margin-top: 0.1rem;
+        }
+
+        .project:has(details[open]) {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            gap: 1.75rem;
+        }
+
+        .project:has(details[open]) .project-img {
+            width: 340px;
+            height: auto;
+        }
+
+        .project-foot {
+            margin-top: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-list {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 1rem 2rem;
+        }
+
+        .contact-list dt {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+
+        .contact-list dd {
+            font-size: 0.95rem;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-list a {
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .contact-list a:hover {
+            border-bottom-color: #000;
         }
 
         /* Resume Sections */
@@ -363,7 +439,7 @@
         }
 
         .resume-section h2 {
-            font-family: var(--font-serif);
+            font-family: var(--font-sans);
             font-size: 1.2rem;
             margin-bottom: 1.5rem;
             padding-bottom: 0.5rem;
@@ -487,6 +563,53 @@
             background: #000;
             color: #fff;
         }
+
+        /* Compact resume on the main page */
+        #resume {
+            scroll-margin-top: 4rem;
+        }
+
+        .resume-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .js #resume .section-title + .resume-row {
+            padding-top: 0;
+        }
+
+        .resume-row:last-child {
+            border-bottom: none;
+        }
+
+        .resume-label {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .resume-row .resume-item {
+            margin-bottom: 1.2rem;
+            padding-left: 0;
+        }
+
+        .resume-row .resume-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .resume-row .resume-item h3 {
+            font-size: 0.95rem;
+        }
+
+        .resume-row p {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
         footer {
             margin-top: 4rem;
             padding-top: 2rem;
@@ -499,13 +622,74 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
+            .profile-top {
+                display: block;
+            }
+
+            .profile-pic {
+                width: 108px;
+                height: 144px;
+                margin-bottom: 1rem;
+            }
+
+            .profile-name h1 {
+                font-size: 1.4rem;
+            }
+
+            .role-title {
+                font-size: 0.75rem;
+            }
+
+            .project {
                 gap: 1rem;
             }
 
-            .project-grid {
+            .project-img {
+                width: 96px;
+                height: 72px;
+            }
+
+            .project:has(details[open]) {
+                flex-direction: column;
+            }
+
+            .project:has(details[open]) .project-body {
+                width: 100%;
+            }
+
+            .project:has(details[open]) .project-img {
+                width: 100%;
+            }
+
+            .project-list {
                 grid-template-columns: 1fr;
+            }
+
+            .featured .project-img {
+                width: 100%;
+                height: 190px;
+            }
+
+            .project:not(.featured) details:not([open]) summary {
+                display: block;
+            }
+
+            .project:not(.featured) details:not([open]) .project-tags {
+                margin-top: 0.4rem;
+            }
+
+            .project:has(details[open]) .project-img {
+                height: auto;
+            }
+
+            .contact-list {
+                grid-template-columns: 80px 1fr;
+                gap: 1rem;
+            }
+
+            .resume-row {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
             }
 
             .container {
@@ -513,253 +697,273 @@
             }
         }
     </style>
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#top" class="nav-logo">Fabian Steinmetz</a>
-            <ul class="nav-menu">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#research" class="nav-link">Current</a></li>
-                <li><a href="resume.html" class="nav-link">Resume</a></li>
-            </ul>
-        </div>
-    </nav>
-
     <div class="container" id="top">
         
         
 
         <!-- Profile Section -->
-        <header class="profile-section" id="about">
-            <img src="profile_arg.jpeg" alt="Fabian Steinmetz" class="profile-pic">
-            
-            <h1>Fabian Steinmetz</h1>
-            <p class="role-title">CS & Math Undergraduate | Minerva University</p>
-            
+        <header id="about">
+            <div class="profile-top">
+                <img src="profile_harbor.jpg" alt="Fabian Steinmetz" class="profile-pic">
+                <div class="profile-name">
+                    <h1>Fabian Steinmetz</h1>
+                    <p class="role-title">Statistics, Data Science &amp; Math Undergraduate | Minerva University</p>
             <div class="bio-content">
                 <p>
-                    I am a <strong>Statistics</strong> and <strong>Mathematics</strong> senior at Minerva University in San Francisco. I'm interested in the mathematical foundations and applications of Bayesian statistics, Machine Learning, and Monte Carlo Methods, and have been exploring them at <a href="https://www.alphasophia.com/about">Alpha Sophia</a>, <a href="https://www.minerva.edu/">Minerva</a>, <a href="https://www.ntu.edu.tw/english/">NTU</a>, and <a href="https://home.cern/science/computing">CERN</a>!
+                    I am a <strong>Statistics &amp; Data Science</strong> and <strong>Mathematics</strong> senior at Minerva University in San Francisco. I'm interested in the mathematical foundations and applications of Bayesian statistics, Machine Learning, and Monte Carlo Methods, and have been exploring them at <a href="https://www.alphasophia.com/about">Alpha Sophia</a>, <a href="https://www.minerva.edu/">Minerva</a>, <a href="https://www.ntu.edu.tw/english/">NTU</a>, and <a href="https://home.cern/science/computing">CERN</a>!
                 </p>
             </div>
-            
-            <div class="social-links">
-                <a href="mailto:fabian@uni.minerva.edu" class="social-link">Email</a>
-                <a href="https://github.com/fabiansteinmetz" target="_blank" class="social-link">GitHub</a>
-                <a href="https://www.linkedin.com/in/fabian-steinmetz-224830263/" target="_blank" class="social-link">LinkedIn</a>
+                </div>
             </div>
+
         </header>
 
-        <!-- Projects Section -->
-        <section id="projects">
-            <h2 class="section-title">Selected Academic Projects</h2>
-            
-            <div class="project-grid">
-            <article class="project-card">
-                    <div class="image-container">
-                        <img src="droplet.gif" alt="NMP droplet wetting" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>NMP–Graphene Wetting Dynamics</h3>
-                        <span class="project-meta"> Tcl, Bash, Python | MDAnalysis, NAMD, VMD </span>
-                        <p class="project-desc">
-                            For my thesis, I am investigating wetting dynamics using molecular dynamics simulations in NAMD. By measuring various molecular-scale observables, I aim  to develop a continuum
-description of the wetting process and compare it with continuum-mechanics simulations.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Molecular Dynamics • Interfacial Modeling • Monte Carlo • GPUs 
-                        </div>
-                        <div class="project-links">
-                            <a href="https://drive.google.com/drive/folders/1i7JRoXc4MD2oTmDPBrVBsW2bMEbpB1sO?usp=drive_link" class="text-link">[ View Animations ]</a>
-                            <!-- <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">[ View Code ]</a> -->
+        <nav class="tabs" aria-label="Sections">
+            <a href="#projects" class="tab" aria-current="true">projects</a>
+            <a href="#resume" class="tab">resume</a>
+            <a href="#contact" class="tab">contact</a>
+        </nav>
+
+        <!-- Projects Section: click a project to open its details -->
+        <section id="projects" class="panel active">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <div class="project-list">
+                <article class="project featured">
+                    <img src="droplet.gif" alt="NMP droplet wetting" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>NMP–Graphene Wetting Dynamics</h3>
+                                <p class="project-tagline">Thesis: linking molecular-scale droplet simulations to continuum mechanics.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Molecular dynamics · Interfacial modeling · NAMD</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>For my thesis, I am investigating wetting dynamics using molecular dynamics simulations in NAMD. By measuring various molecular-scale observables, I aim  to develop a continuum
+description of the wetting process and compare it with continuum-mechanics simulations.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Molecular Dynamics • Interfacial Modeling • Monte Carlo • GPUs</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Tcl, Bash, Python | MDAnalysis, NAMD, VMD</span>
+                            <a href="https://drive.google.com/drive/folders/1i7JRoXc4MD2oTmDPBrVBsW2bMEbpB1sO?usp=drive_link" class="text-link">View Animations</a>
+                            <!-- <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">View Code</a> -->
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/CERN.png" alt="MC halo simulation" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Muon+ Beam Halo Simulation (CERN)</h3>
-                        <span class="project-meta"> Python, C++ | BDSIM, Geant4 </span>
-                        <p class="project-desc">
-                            I'm modeling muon beam dynamics and material interactions for fixed-target experiments in CERN's BE-EA-LE section for efficient beam optics analysis. All results are benchmarked against BDSIM, and save two orders of magnitude in wall time.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong>  Monte Carlo • OOP • Boris Integration • Accelerator Physics • C++ • Benchmarking
-                        </div>
-                        <div class="project-links">
-                            <a href="https://repository.cern/records/twz1c-db494" class="text-link">[ View Publication ]</a>
-                            <!-- <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">[ View Code ]</a> -->
-                        </div>
-                    </div>
-                </article>
-
-                
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/wildfire_risk.png" alt="Wildfire Risk Map" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Wildfire Spread & Intervention Analysis</h3>
-                        <span class="project-meta">Python | NetworkX • Numpy </span>
-                        <p class="project-desc">
-                            According to the European Forest Fire Information System (EFFIS), large parts of Western Germany carry high-risk wildfire classification codes. I implement a stochastic network simulation on NASA grid data to identify high-risk areas and empirically evaluate several intervention strategies.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Cellular Automaton • Monte Carlo • Network Analysis • Renormalization Analysis • Discrete-time simulation • Stochastic dynamics • Mean-field approximation
-                        </div>
-                        <div class="project-links">
-                            <a href="project-wildfire.pdf" class="text-link" target="_blank">[ Read Report ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">[ View Code ]</a>
+                <article class="project featured">
+                    <img src="images/CERN.png" alt="MC halo simulation" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Muon+ Beam Halo Simulation (CERN)</h3>
+                                <p class="project-tagline">Fast Monte Carlo model of muon beams passing through matter, benchmarked against BDSIM.</p>
+                                <p class="project-tags"><span class="institution">CERN</span> <span class="skills">Monte Carlo · Accelerator physics · C++</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>I'm modeling muon beam dynamics and material interactions for fixed-target experiments in CERN's BE-EA-LE section for efficient beam optics analysis. All results are benchmarked against BDSIM, and save two orders of magnitude in wall time.</p>
+                                <p class="project-methods"><strong>Methods:</strong>  Monte Carlo • OOP • Boris Integration • Accelerator Physics • C++ • Benchmarking</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python, C++ | BDSIM, Geant4</span>
+                            <a href="https://repository.cern/records/twz1c-db494" class="text-link">View Publication</a>
+                            <!-- <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">View Code</a> -->
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/stolperstein.jpg" alt="Stolperstein Image" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Stolpersteine and German National Identity</h3>
-                        <p class="project-desc">
-                            In this short argumentative essay, I explore the role of a unique form of collective commemoration in shaping German national identity. "Like every memorial, they tell a story about what a country appreciates, honors,
-and celebrates. Unlike every memorial, however, they are small, inconspicuous, and deeply woven into German urban architecture." 
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Thesis-Driven Writing • Identity • Context •  History • Essay
-                        </div>
-                        <div class="project-links">
-                            <a href="MC_Assignment_Rhodes.pdf" class="text-link" target="_blank">[ Read Essay ]</a>
-                        </div>
-                    </div>
-                </article>
-                
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/berlin.png" alt="Berlin Traffic Simulation" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Berlin Traffic Modeling</h3>
-                        <span class="project-meta">Python | OSMnx • SciPy • Networkx </span>
-                        <p class="project-desc">
-                            Does open-source street data suffice in the modeling of congestion on real-world street networks? I simulate congestion flow dynamics in Berlin through a discrete time algorithm on Open-Street Maps data and validate mathematical relationships on another real out-of-sample road network.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Monte Carlo • Discrete-time simulation • Empirical Convergence • Real Network Analysis • Nagel-Schreckenberg Model • Out-of-sample validation
-                        </div>
-                        <div class="project-links">
-                            <a href="project-berlin.pdf" class="text-link" target="_blank">[ Read Report ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-berlin.ipynb" class="text-link">[ View Code ]</a>
+                <article class="project featured">
+                    <img src="images/football.png" alt="Bayesian Football Model" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Bayesian Modeling of Football Attendance</h3>
+                                <p class="project-tagline">Modeling match attendance when some of the outcome data is missing.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Hierarchical models · MCMC · Imputation</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>How can we use Bayesian statistics to model and compare the effect of distinct processes on a dataset with incomplete data on the outcome variable? I use Bayesian hierarchical modeling, model comparison, MCMC sampling and imputation to analyze a real-world dataset on sports match attendance.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Bayesian hierarchical modeling • MCMC sampling (NUTS) • Model comparison (WAIC/LOO) • Data Imputation • PPC</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python | PyMC • Arviz</span>
+                            <a href="project-football.pdf" class="text-link" target="_blank">Read Report</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-football.ipynb" class="text-link">View Code</a>
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/predator_spread.png" alt="Predator Prey Patterns" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Predator-Prey Ecosystem Sensitivity</h3>
-                        <span class="project-meta">Python </span>
-                        <p class="project-desc">
-                            What tipping points can be identified in a simple ecological reaction-diffusion model? I implement a 2D cellular automaton to simulate predator-prey dynamics and analyze spatial structure facilitateing species coexistence through sensitivity analysis and mean-field approximation.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Cellular Automaton • Sensitivity Analysis • Monte Carlo Simulation • System Convergence • Mean-field approximation
-                        </div>
-                        <div class="project-links">
-                            <a href="project-predator-prey.pdf" class="text-link" target="_blank">[ Read Report ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-predator-prey.ipynb" class="text-link">[ View Code ]</a>
-                        </div>
-                    </div>
-                </article>
-
-                
-
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/football.png" alt="Bayesian Football Model" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Bayesian Modeling of Football Attendance</h3>
-                        <span class="project-meta">Python | PyMC • Arviz </span>
-                        <p class="project-desc">
-                            How can we use Bayesian statistics to model and compare the effect of distinct processes on a dataset with incomplete data on the outcome variable? I use Bayesian hierarchical modeling, model comparison, MCMC sampling and imputation to analyze a real-world dataset on sports match attendance.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Bayesian hierarchical modeling • MCMC sampling (NUTS) • Model comparison (WAIC/LOO) • Data Imputation • PPC
-                        </div>
-                        <div class="project-links">
-                            <a href="project-football.pdf" class="text-link" target="_blank">[ Read Report ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-football.ipynb" class="text-link">[ View Code ]</a>
+                <article class="project featured">
+                    <img src="images/wildfire_risk.png" alt="Wildfire Risk Map" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Wildfire Spread & Intervention Analysis</h3>
+                                <p class="project-tagline">Finding high-risk areas in Western Germany and testing which interventions slow a fire.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Networks · Monte Carlo · Cellular automata</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>According to the European Forest Fire Information System (EFFIS), large parts of Western Germany carry high-risk wildfire classification codes. I implement a stochastic network simulation on NASA grid data to identify high-risk areas and empirically evaluate several intervention strategies.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Cellular Automaton • Monte Carlo • Network Analysis • Renormalization Analysis • Discrete-time simulation • Stochastic dynamics • Mean-field approximation</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python | NetworkX • Numpy</span>
+                            <a href="project-wildfire.pdf" class="text-link" target="_blank">Read Report</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wildfire.ipynb" class="text-link">View Code</a>
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/regression.png" alt="Education Inequality Regression" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>Educational Inequality in Argentina</h3>
-                        <span class="project-meta">Python | PyMC • Arviz </span>
-                        <p class="project-desc">
-                            How does Argentina's low Gini coefficient of 0.42 manifest in varying education outcomes? Using mathematics test score data, I compare multiple Bayesian models handling heavy-tailed data.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Bayesian robust regression • Likelihood Comparison • Reparameterization • NUTS Sampler • Hierarchical modeling • Posterior inference on SES effects
-                        </div>
-                        <div class="project-links">
-                            <a href="project-education-inequality.pdf" class="text-link" target="_blank">[ Read Report ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/regression.ipynb" class="text-link">[ View Code ]</a>
-                        </div>
-                    </div>
-                </article>
-                
-                <article class="project-card">
-                    <div class="image-container">
-                        <img src="images/sql.png" alt="SQL FSM Diagram" class="project-img">
-                    </div>
-                    <div class="card-content">
-                        <h3>SQL to CSV Streaming Converter</h3>
-                        <span class="project-meta">Python • XML | regex</span>
-                        <p class="project-desc">
-                            Developed a memory-efficient streaming parser converting large (5GB+) SQL dumps (.sql suffix) into csv-files. Handled multi-line inserts and dynamic quoting while batch-processing for higher memory-efficiency.
-                        </p>
-                        <div class="methods-section">
-                            <strong>Methods:</strong> Streaming architecture • SQL Dump • Regex-based pattern matching • Batch processing • Memory complexity optimization
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/fabiansteinmetz/sql-to-csv-converter/blob/main/final_pipeline.py" class="text-link">[ View Code ]</a>
+                <h3 class="group">More projects</h3>
+                <article class="project">
+                    <img src="images/wales.png" alt="Mean log collisions over time, Wales compared with England and Scotland" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Does Going Slower Really Make Us Safer?</h3>
+                                <p class="project-tagline">Did the 2023 speed limit reduction in Wales lower the collision rate?</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Difference-in-differences · Fixed effects · R</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>A difference-in-difference approach on the Effect of Speed Limit Reductions on the Collision Rate in Wales (2023). We are using a Two-Way Fixed Effects Model after establishing parallel trends.</p>
+                                <p class="project-methods">Co-authors: K. Falsen and C. Dinuta</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">R • Python | fixest</span>
+                            <a href="project-wales.pdf" class="text-link" target="_blank">Read Draft</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wales.R" class="text-link">View Code</a>
                         </div>
                     </div>
                 </article>
-
-            </div>
-        </section>
-
-        <!-- Research Section -->
-        <section id="research">
-            <h2 class="section-title">Working Papers & Current Research</h2>
-            
-            <div class="research-list">
-                
-                <div class="research-item">
-                    <h3>Does Going Slower Really Make Us Safer?</h3>
-                    <span class="award-institution">Minerva University</span>
-                    <span class="meta">R • Python | fixest</span>
-                    <span class="meta">Co-authors: K. Falsen and C. Dinuta</span>
-                    <p>
-                        A difference-in-difference approach on the Effect of Speed Limit Reductions on the Collision Rate in Wales (2023). We are using a Two-Way Fixed Effects Model after establishing parallel trends. .
-                    </p>
-                    <div class="project-links">
-                            <a href="project-wales.pdf" class="text-link" target="_blank">[ Read Draft ]</a>
-                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wales.R" class="text-link">[ View Code ]</a>
+                <article class="project">
+                    <img src="images/ntu.png" alt="Scatter plot of farm clusters" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Applications of Python ML & Decision Tree Reconstruction on NPS Open Data</h3>
+                                <p class="project-tagline">Random forests that turn farm survey data into sustainability indicators.</p>
+                                <p class="project-tags"><span class="institution">National Taiwan University</span> <span class="skills">Random forests · ML pipelines · scikit-learn</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>Developing ML pipelines (Random Forests) to generate sustainability indicators for smallholder farms using National Panel Survey data.</p>
+                                <p class="project-methods">Co-authors: Prof. Ma, R. Li</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python | scikit-learn</span>
+                            <a href="project-ntu.pdf" class="text-link" target="_blank">View Lab Presentation</a>
+                            <!--<a href="https://github.com/fabiansteinmetz" class="text-link">View Code</a>-->
+                        </div>
                     </div>
-                </div>
+                </article>
+                <article class="project">
+                    <img src="images/berlin.png" alt="Berlin Traffic Simulation" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Berlin Traffic Modeling</h3>
+                                <p class="project-tagline">Can open street data alone reproduce congestion on a real road network?</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Network analysis · Traffic simulation · OSMnx</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>Does open-source street data suffice in the modeling of congestion on real-world street networks? I simulate congestion flow dynamics in Berlin through a discrete time algorithm on Open-Street Maps data and validate mathematical relationships on another real out-of-sample road network.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Monte Carlo • Discrete-time simulation • Empirical Convergence • Real Network Analysis • Nagel-Schreckenberg Model • Out-of-sample validation</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python | OSMnx • SciPy • Networkx</span>
+                            <a href="project-berlin.pdf" class="text-link" target="_blank">Read Report</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-berlin.ipynb" class="text-link">View Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/predator_spread.png" alt="Predator Prey Patterns" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Predator-Prey Ecosystem Sensitivity</h3>
+                                <p class="project-tagline">Searching for tipping points in a spatial predator-prey model.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Cellular automata · Sensitivity analysis</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>What tipping points can be identified in a simple ecological reaction-diffusion model? I implement a 2D cellular automaton to simulate predator-prey dynamics and analyze spatial structure facilitating species coexistence through sensitivity analysis and mean-field approximation.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Cellular Automaton • Sensitivity Analysis • Monte Carlo Simulation • System Convergence • Mean-field approximation</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python</span>
+                            <a href="project-predator-prey.pdf" class="text-link" target="_blank">Read Report</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-predator-prey.ipynb" class="text-link">View Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/regression.png" alt="Education Inequality Regression" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Educational Inequality in Argentina</h3>
+                                <p class="project-tagline">How inequality shows up in mathematics test scores.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Robust regression · Model comparison · PyMC</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>How does Argentina's low Gini coefficient of 0.42 manifest in varying education outcomes? Using mathematics test score data, I compare multiple Bayesian models handling heavy-tailed data.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Bayesian robust regression • Likelihood Comparison • Reparameterization • NUTS Sampler • Hierarchical modeling • Posterior inference on SES effects</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python | PyMC • Arviz</span>
+                            <a href="project-education-inequality.pdf" class="text-link" target="_blank">Read Report</a>
+                            <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/regression.ipynb" class="text-link">View Code</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/stolperstein.jpg" alt="Stolperstein Image" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>Stolpersteine and German National Identity</h3>
+                                <p class="project-tagline">Essay on how small memorial stones shape German national identity.</p>
+                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Thesis-driven writing · History</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>In this short argumentative essay, I explore the role of a unique form of collective commemoration in shaping German national identity. "Like every memorial, they tell a story about what a country appreciates, honors,
+and celebrates. Unlike every memorial, however, they are small, inconspicuous, and deeply woven into German urban architecture."</p>
+                                <p class="project-methods"><strong>Methods:</strong> Thesis-Driven Writing • Identity • Context •  History • Essay</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Essay</span>
+                            <a href="MC_Assignment_Rhodes.pdf" class="text-link" target="_blank">Read Essay</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="images/sql.png" alt="SQL FSM Diagram" class="project-img" loading="lazy">
+                    <div class="project-body">
+                        <details>
+                            <summary>
+                                <h3>SQL to CSV Streaming Converter</h3>
+                                <p class="project-tagline">Memory-efficient parser that turns 5GB+ SQL dumps into CSV files.</p>
+                                <p class="project-tags"><span class="institution">Alpha Sophia</span> <span class="skills">Streaming parser · Regex · Batch processing</span></p>
+                            </summary>
+                            <div class="project-more">
+                                <p>Developed a memory-efficient streaming parser converting large (5GB+) SQL dumps (.sql suffix) into csv-files. Handled multi-line inserts and dynamic quoting while batch-processing for higher memory-efficiency.</p>
+                                <p class="project-methods"><strong>Methods:</strong> Streaming architecture • SQL Dump • Regex-based pattern matching • Batch processing • Memory complexity optimization</p>
+                            </div>
+                        </details>
+                        <div class="project-foot">
+                            <span class="project-meta">Python • XML | regex</span>
+                            <a href="https://github.com/fabiansteinmetz/sql-to-csv-converter/blob/main/final_pipeline.py" class="text-link">View Code</a>
+                        </div>
+                    </div>
+                </article>
                 <!--
                 <div class="research-item">
                     <h3>Epidemiological Compartmental Model with Bayesian Inference</h3>
@@ -770,26 +974,173 @@ and celebrates. Unlike every memorial, however, they are small, inconspicuous, a
                     </p>
                 </div>
                 -->
-                <div class="research-item">
-                    <h3>Applications of Python ML & Decision Tree Reconstruction on NPS Open Data</h3>
-                    <span class="award-institution">National Taiwan University</span>
-                    <span class="meta">Python | scikit-learn</span>
-                    <span class="meta">Co-authors: Prof. Ma, R. Li</span>
-                    <p>
-                        Developing ML pipelines (Random Forests) to generate sustainability indicators for smallholder farms using National Panel Survey data.
-                    </p>
-                    <div class="project-links">
-                            <a href="project-ntu.pdf" class="text-link" target="_blank">[ View Lab Presentation ]</a>
-                            <!--<a href="https://github.com/fabiansteinmetz" class="text-link">[ View Code ]</a>-->
-                    </div>
             </div>
         </section>
 
+        <!-- Resume Section -->
+        <section id="resume" class="panel">
+            <h2 class="section-title">Resume</h2>
+
+            <div class="resume-row">
+                <div class="resume-label">Education</div>
+                <div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Minerva University</h3>
+                            <span class="date">Aug 2023 – May 2027</span>
+                        </div>
+                        <p>B.S. in Statistics &amp; Data Science and B.S. in Mathematics. GPA 3.93/4.0.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>St Clare's Oxford</h3>
+                            <span class="date">2021 – 2023</span>
+                        </div>
+                        <p>International Baccalaureate, 45/45 points. Anne Dreydel Scholarship.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-row">
+                <div class="resume-label">Experience</div>
+                <div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Data Scientist, DataHub at Minerva University</h3>
+                            <span class="date">Sep 2026 – Present</span>
+                        </div>
+                        <p>Building hierarchical models of student assessment data to inform institutional policy.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Data Science Summer Research Assistant, CERN</h3>
+                            <span class="date">Jun 2026 – Sep 2026</span>
+                        </div>
+                        <p>Wrote a vectorized Monte Carlo simulator of muon transport, about 20x faster than the BDSIM/Geant4 reference, and first-authored the technical report.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Statistics &amp; Probability Teaching Assistant, Minerva University</h3>
+                            <span class="date">Aug 2025 – Jun 2026</span>
+                        </div>
+                        <p>Led workshops, designed solutions, and graded assignments for 100+ students.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Business Data Science Intern, Alpha Sophia</h3>
+                            <span class="date">Jun 2025 – Sep 2025</span>
+                        </div>
+                        <p>Linked 3.9M US healthcare professionals to 25M+ PubMed authors with probabilistic matching models, increasing match accuracy by 103%.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Machine Learning Research Assistant, National Taiwan University</h3>
+                            <span class="date">Aug 2024 – Sep 2025</span>
+                        </div>
+                        <p>Built random forest and clustering pipelines to predict sustainability outcomes in agriculture.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Software Engineering Intern, Andgreen</h3>
+                            <span class="date">Aug 2024 – Jan 2025</span>
+                        </div>
+                        <p>Led a team of 5 prototyping an iOS app for corporate ESG records.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-row">
+                <div class="resume-label">Skills</div>
+                <div>
+                    <p><strong>Languages:</strong> Python, SQL, R, C++, Julia, JavaScript, HTML &amp; CSS</p>
+                    <p><strong>Tools:</strong> PyTorch, pandas, NumPy, scikit-learn, SciPy, PyMC, SymPy, Snowflake</p>
+                    <p><strong>Methods:</strong> Machine learning, Bayesian and hierarchical modeling, MCMC, Monte Carlo simulation, record linkage</p>
+                </div>
+            </div>
+
+            <div class="resume-row">
+                <div class="resume-label">Awards</div>
+                <div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>US Vice Champion and Team Captain, Fiscal Challenge</h3>
+                            <span class="date">2025</span>
+                        </div>
+                        <p>Led Minerva's first economics team to 2nd place nationally.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Valedictorian, St Clare's Oxford</h3>
+                            <span class="date">2023</span>
+                        </div>
+                        <p>7x Principal's Award.</p>
+                    </div>
+                    <div class="resume-item">
+                        <div class="resume-header">
+                            <h3>Bronze Medal, International Mathematical Modeling Competition</h3>
+                            <span class="date">2020</span>
+                        </div>
+                        <p>Maastricht.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="panel">
+            <h2 class="section-title">Contact</h2>
+            <dl class="contact-list">
+                <dt>Email</dt>
+                <dd><a href="mailto:fabian@uni.minerva.edu">fabian@uni.minerva.edu</a></dd>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/fabiansteinmetz" target="_blank" rel="noopener">github.com/fabiansteinmetz</a></dd>
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/fabian-steinmetz-224830263/" target="_blank" rel="noopener">fabian-steinmetz-224830263</a></dd>
+            </dl>
+        </section>
 
         <footer>
             <p> 2026 Fabian Steinmetz. created on github with html & css :) </p>
         </footer>
 
     </div>
+
+    <script>
+        // Tabs: show one section at a time. Projects is the default.
+        const tabs = [...document.querySelectorAll('.tab')];
+        const nav = document.querySelector('.tabs');
+
+        function show(hash) {
+            const current = tabs.find(t => t.hash === hash) || tabs[0];
+            tabs.forEach(t => {
+                const on = t === current;
+                t.toggleAttribute('aria-current', on);
+                if (on) t.setAttribute('aria-current', 'true');
+                document.querySelector(t.hash).classList.toggle('active', on);
+            });
+        }
+
+        tabs.forEach(t => t.addEventListener('click', e => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            const stuck = nav.getBoundingClientRect().top <= 0;
+            if (t.hash !== location.hash) history.pushState(null, '', t.hash);
+            show(t.hash);
+            // If the reader was far down the page, start the new tab at its top
+            if (stuck) {
+                const header = document.getElementById('about');
+                window.scrollTo(0, header.offsetTop + header.offsetHeight);
+            }
+        }));
+
+        // Clicking a project's image opens it too
+        document.querySelectorAll('.project-img').forEach(img => img.addEventListener('click', () => {
+            const d = img.parentElement.querySelector('details');
+            d.open = !d.open;
+        }));
+
+        window.addEventListener('popstate', () => show(location.hash));
+        show(location.hash);
+    </script>
 </body>
 </html>
