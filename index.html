@@ -210,43 +210,35 @@
             margin-left: 0rem;
         }
         
-        /* Projects: compact rows that open on click */
+        /* Projects: four featured ones in a grid, the rest as a list.
+           To feature a project, copy the structure of a "featured" article. */
+        .project-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 2.5rem;
+        }
+
+        .group {
+            grid-column: 1 / -1;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0.8rem 0 0.4rem;
+        }
+
         .project {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            padding: 1.1rem 0;
+            grid-column: 1 / -1;
             border-bottom: 1px solid #eee;
-        }
-
-        .project:first-child {
-            padding-top: 0;
-        }
-
-        .project-img {
-            width: 150px;
-            height: 96px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid #eee;
-            cursor: pointer;
-        }
-
-        .project:has(details[open]) .project-img {
-            width: 300px;
-            height: auto;
-        }
-
-        .project-body {
-            flex: 1;
-            min-width: 0;
         }
 
         .project summary {
             cursor: pointer;
             list-style: none;
             position: relative;
-            padding-right: 2rem;
+            padding: 0.9rem 2rem 0.9rem 0;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            grid-template-rows: auto 1fr;
+            column-gap: 2rem;
         }
 
         .project summary::-webkit-details-marker {
@@ -256,17 +248,25 @@
         .project summary::after {
             content: "+";
             position: absolute;
-            top: 0;
+            top: 0.9rem;
             right: 0;
             font-family: var(--font-mono);
             color: #666;
+            transition: transform 0.35s;
         }
 
-        .project details[open] summary::after {
-            content: "\2212";
+        .project details.expanded summary::after {
+            transform: rotate(45deg);
         }
 
-        .project h3 {
+        .project summary:hover h3 {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .project h3,
+        .viewer h3 {
             font-size: 1rem;
             font-weight: 600;
             line-height: 1.35;
@@ -281,64 +281,13 @@
             margin-top: 0.15rem;
         }
 
-        .project-more {
-            font-size: 0.9rem;
-            color: #333;
-            padding-top: 0.8rem;
-        }
-
-        .project-methods {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: #555;
-            margin-top: 0.7rem;
-        }
-
-        .project-foot {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.2rem 1.1rem;
-            margin-top: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-        }
-
-        .project-meta {
-            color: #666;
-        }
-
-        .text-link {
-            color: #000;
-            text-decoration: none;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .text-link:hover {
-            border-bottom-color: #000;
-            background-color: #f0f0f0;
-        }
-
-        /* Featured projects in a grid, the rest as a plain list.
-           To feature a project, add "featured" to its class and move it up. */
-        .project-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-auto-flow: dense;
-            gap: 0 2.5rem;
-        }
-
-        .group {
-            grid-column: 1 / -1;
-            font-size: 1rem;
-            font-weight: 600;
-            margin: 0.8rem 0 0.4rem;
-        }
-
         .project-tags {
+            grid-column: 2;
+            grid-row: 1 / span 2;
             font-family: var(--font-mono);
             font-size: 0.75rem;
             line-height: 1.6;
-            margin-top: 0.5rem;
+            margin-top: 0.1rem;
         }
 
         .institution {
@@ -352,58 +301,179 @@
             color: #666;
         }
 
-        .featured {
-            flex-direction: column;
-            gap: 0.9rem;
-            border: 0;
-            padding: 0 0 2.4rem;
+        .stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            list-style: none;
+            margin-top: 0.45rem;
         }
 
-        .featured .project-img {
-            width: 100%;
-            height: 210px;
+        .stack li {
+            font-size: 0.7rem;
+            line-height: 1.5;
+            color: #333;
+            background: #f4f4f4;
+            border-radius: 3px;
+            padding: 0.1rem 0.45rem;
         }
 
-        .featured .project-body {
-            width: 100%;
+        .project-more {
+            font-size: 0.9rem;
+            color: #333;
         }
 
-        .project:not(.featured) {
-            grid-column: 1 / -1;
-            padding: 0.9rem 0;
+        .project:not(.featured) details {
+            overflow: hidden;
         }
 
-        .project:not(.featured):not(:has(details[open])) .project-img,
-        .project:not(:has(details[open])) .project-foot {
-            display: none;
-        }
-
-        /* Closed list rows: title on the left, institution and skills on the right */
-        .project:not(.featured) details:not([open]) summary {
+        .project:not(.featured) .project-more {
             display: grid;
-            grid-template-columns: 1fr 340px;
-            column-gap: 2rem;
-        }
-
-        .project:not(.featured) details:not([open]) .project-tags {
-            grid-column: 2;
-            grid-row: 1 / span 2;
-            margin-top: 0.1rem;
-        }
-
-        .project:has(details[open]) {
-            grid-column: 1 / -1;
-            flex-direction: row;
+            grid-template-columns: 260px 1fr;
+            align-items: start;
             gap: 1.75rem;
+            padding: 0.4rem 0 1.6rem;
         }
 
-        .project:has(details[open]) .project-img {
-            width: 340px;
+        .project-img {
+            display: block;
+            width: 100%;
             height: auto;
+            border: 1px solid #eee;
+        }
+
+        .project-methods {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 0.7rem;
         }
 
         .project-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem 1.1rem;
             margin-top: 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+
+        .project-meta {
+            color: #666;
+        }
+
+        /* Featured projects */
+        .featured {
+            grid-column: auto;
+            border: 0;
+            padding-bottom: 2.4rem;
+        }
+
+        .featured .project-img {
+            height: 210px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .featured:hover .project-img {
+            border-color: #999;
+        }
+
+        .featured summary {
+            display: block;
+            padding: 0.9rem 2rem 0 0;
+        }
+
+        .featured .project-tags {
+            margin-top: 0.5rem;
+        }
+
+        .js .featured .project-foot {
+            display: none;
+        }
+
+        /* Window that shows a featured project's details */
+        .viewer {
+            width: min(780px, calc(100vw - 2rem));
+            max-height: calc(100vh - 3rem);
+            max-height: calc(100dvh - 3rem);
+            margin: auto;
+            border: 0;
+            border-radius: 6px;
+            padding: 0;
+            overflow: auto;
+            color: #222;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .viewer::backdrop {
+            background: rgba(0, 0, 0, 0.45);
+            animation: fade 0.45s;
+        }
+
+        .viewer.closing::backdrop {
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+        }
+
+        .viewer .project-img {
+            max-height: 42vh;
+            object-fit: contain;
+            background: #fff;
+            border: 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .viewer-text {
+            padding: 1.5rem 1.75rem 1.75rem;
+        }
+
+        .viewer h3 {
+            font-size: 1.25rem;
+        }
+
+        .viewer .project-tags {
+            margin: 0.7rem 0 1rem;
+        }
+
+        .viewer .stack {
+            display: none;
+        }
+
+        .viewer-close {
+            position: sticky;
+            top: 0.75rem;
+            float: right;
+            z-index: 1;
+            width: 2.1rem;
+            height: 2.1rem;
+            margin: 0.75rem 0.75rem -2.85rem 0;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            background: #fff;
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .viewer-close:hover {
+            border-color: #000;
+        }
+
+        .text-link {
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .text-link:hover {
+            border-bottom-color: #000;
+            background-color: #f0f0f0;
         }
 
         /* Contact */
@@ -640,46 +710,25 @@
                 font-size: 0.75rem;
             }
 
-            .project {
-                gap: 1rem;
-            }
-
-            .project-img {
-                width: 96px;
-                height: 72px;
-            }
-
-            .project:has(details[open]) {
-                flex-direction: column;
-            }
-
-            .project:has(details[open]) .project-body {
-                width: 100%;
-            }
-
-            .project:has(details[open]) .project-img {
-                width: 100%;
-            }
-
-            .project-list {
+            .project-list,
+            .project:not(.featured) .project-more {
                 grid-template-columns: 1fr;
             }
 
-            .featured .project-img {
-                width: 100%;
-                height: 190px;
-            }
-
-            .project:not(.featured) details:not([open]) summary {
+            .project summary {
                 display: block;
             }
 
-            .project:not(.featured) details:not([open]) .project-tags {
+            .project-tags {
                 margin-top: 0.4rem;
             }
 
-            .project:has(details[open]) .project-img {
-                height: auto;
+            .featured .project-img {
+                height: 190px;
+            }
+
+            .viewer-text {
+                padding: 1.2rem;
             }
 
             .contact-list {
@@ -707,7 +756,7 @@
         <!-- Profile Section -->
         <header id="about">
             <div class="profile-top">
-                <img src="profile_harbor.jpg" alt="Fabian Steinmetz" class="profile-pic">
+                <img src="profile_photo.png" alt="Fabian Steinmetz" class="profile-pic">
                 <div class="profile-name">
                     <h1>Fabian Steinmetz</h1>
                     <p class="role-title">Statistics, Data Science &amp; Math Undergraduate | Minerva University</p>
@@ -739,7 +788,10 @@
                             <summary>
                                 <h3>NMP–Graphene Wetting Dynamics</h3>
                                 <p class="project-tagline">Thesis: linking molecular-scale droplet simulations to continuum mechanics.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Molecular dynamics · Interfacial modeling · NAMD</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Molecular dynamics · Interfacial modeling</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>NAMD</li><li>MDAnalysis</li><li>VMD</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
                                 <p>For my thesis, I am investigating wetting dynamics using molecular dynamics simulations in NAMD. By measuring various molecular-scale observables, I aim  to develop a continuum
@@ -761,7 +813,10 @@ description of the wetting process and compare it with continuum-mechanics simul
                             <summary>
                                 <h3>Muon+ Beam Halo Simulation (CERN)</h3>
                                 <p class="project-tagline">Fast Monte Carlo model of muon beams passing through matter, benchmarked against BDSIM.</p>
-                                <p class="project-tags"><span class="institution">CERN</span> <span class="skills">Monte Carlo · Accelerator physics · C++</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">CERN</span> <span class="skills">Monte Carlo · Accelerator physics</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>Xsuite</li><li>C++</li><li>BDSIM</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
                                 <p>I'm modeling muon beam dynamics and material interactions for fixed-target experiments in CERN's BE-EA-LE section for efficient beam optics analysis. All results are benchmarked against BDSIM, and save two orders of magnitude in wall time.</p>
@@ -782,7 +837,10 @@ description of the wetting process and compare it with continuum-mechanics simul
                             <summary>
                                 <h3>Bayesian Modeling of Football Attendance</h3>
                                 <p class="project-tagline">Modeling match attendance when some of the outcome data is missing.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Hierarchical models · MCMC · Imputation</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Hierarchical models · MCMC · Imputation</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>PyMC</li><li>ArviZ</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
                                 <p>How can we use Bayesian statistics to model and compare the effect of distinct processes on a dataset with incomplete data on the outcome variable? I use Bayesian hierarchical modeling, model comparison, MCMC sampling and imputation to analyze a real-world dataset on sports match attendance.</p>
@@ -803,7 +861,10 @@ description of the wetting process and compare it with continuum-mechanics simul
                             <summary>
                                 <h3>Wildfire Spread & Intervention Analysis</h3>
                                 <p class="project-tagline">Finding high-risk areas in Western Germany and testing which interventions slow a fire.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Networks · Monte Carlo · Cellular automata</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Networks · Monte Carlo · Cellular automata</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>NetworkX</li><li>NumPy</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
                                 <p>According to the European Forest Fire Information System (EFFIS), large parts of Western Germany carry high-risk wildfire classification codes. I implement a stochastic network simulation on NASA grid data to identify high-risk areas and empirically evaluate several intervention strategies.</p>
@@ -819,149 +880,176 @@ description of the wetting process and compare it with continuum-mechanics simul
                 </article>
                 <h3 class="group">More projects</h3>
                 <article class="project">
-                    <img src="images/wales.png" alt="Mean log collisions over time, Wales compared with England and Scotland" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Does Going Slower Really Make Us Safer?</h3>
                                 <p class="project-tagline">Did the 2023 speed limit reduction in Wales lower the collision rate?</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Difference-in-differences · Fixed effects · R</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Difference-in-differences · Fixed effects</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>R</li><li>fixest</li><li>Python</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/wales.png" alt="Mean log collisions over time, Wales compared with England and Scotland" class="project-img" loading="lazy">
+                                <div>
                                 <p>A difference-in-difference approach on the Effect of Speed Limit Reductions on the Collision Rate in Wales (2023). We are using a Two-Way Fixed Effects Model after establishing parallel trends.</p>
                                 <p class="project-methods">Co-authors: K. Falsen and C. Dinuta</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">R • Python | fixest</span>
                             <a href="project-wales.pdf" class="text-link" target="_blank">Read Draft</a>
                             <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-wales.R" class="text-link">View Code</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/ntu.png" alt="Scatter plot of farm clusters" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Applications of Python ML & Decision Tree Reconstruction on NPS Open Data</h3>
                                 <p class="project-tagline">Random forests that turn farm survey data into sustainability indicators.</p>
-                                <p class="project-tags"><span class="institution">National Taiwan University</span> <span class="skills">Random forests · ML pipelines · scikit-learn</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">National Taiwan University</span> <span class="skills">Random forests · ML pipelines</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>scikit-learn</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/ntu.png" alt="Scatter plot of farm clusters" class="project-img" loading="lazy">
+                                <div>
                                 <p>Developing ML pipelines (Random Forests) to generate sustainability indicators for smallholder farms using National Panel Survey data.</p>
                                 <p class="project-methods">Co-authors: Prof. Ma, R. Li</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Python | scikit-learn</span>
                             <a href="project-ntu.pdf" class="text-link" target="_blank">View Lab Presentation</a>
                             <!--<a href="https://github.com/fabiansteinmetz" class="text-link">View Code</a>-->
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/berlin.png" alt="Berlin Traffic Simulation" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Berlin Traffic Modeling</h3>
                                 <p class="project-tagline">Can open street data alone reproduce congestion on a real road network?</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Network analysis · Traffic simulation · OSMnx</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Network analysis · Traffic simulation</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>OSMnx</li><li>NetworkX</li><li>SciPy</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/berlin.png" alt="Berlin Traffic Simulation" class="project-img" loading="lazy">
+                                <div>
                                 <p>Does open-source street data suffice in the modeling of congestion on real-world street networks? I simulate congestion flow dynamics in Berlin through a discrete time algorithm on Open-Street Maps data and validate mathematical relationships on another real out-of-sample road network.</p>
                                 <p class="project-methods"><strong>Methods:</strong> Monte Carlo • Discrete-time simulation • Empirical Convergence • Real Network Analysis • Nagel-Schreckenberg Model • Out-of-sample validation</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Python | OSMnx • SciPy • Networkx</span>
                             <a href="project-berlin.pdf" class="text-link" target="_blank">Read Report</a>
                             <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-berlin.ipynb" class="text-link">View Code</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/predator_spread.png" alt="Predator Prey Patterns" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Predator-Prey Ecosystem Sensitivity</h3>
                                 <p class="project-tagline">Searching for tipping points in a spatial predator-prey model.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Cellular automata · Sensitivity analysis</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Cellular automata · Sensitivity analysis</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/predator_spread.png" alt="Predator Prey Patterns" class="project-img" loading="lazy">
+                                <div>
                                 <p>What tipping points can be identified in a simple ecological reaction-diffusion model? I implement a 2D cellular automaton to simulate predator-prey dynamics and analyze spatial structure facilitating species coexistence through sensitivity analysis and mean-field approximation.</p>
                                 <p class="project-methods"><strong>Methods:</strong> Cellular Automaton • Sensitivity Analysis • Monte Carlo Simulation • System Convergence • Mean-field approximation</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Python</span>
                             <a href="project-predator-prey.pdf" class="text-link" target="_blank">Read Report</a>
                             <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/project-predator-prey.ipynb" class="text-link">View Code</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/regression.png" alt="Education Inequality Regression" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Educational Inequality in Argentina</h3>
                                 <p class="project-tagline">How inequality shows up in mathematics test scores.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Robust regression · Model comparison · PyMC</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Robust regression · Model comparison</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>PyMC</li><li>ArviZ</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/regression.png" alt="Education Inequality Regression" class="project-img" loading="lazy">
+                                <div>
                                 <p>How does Argentina's low Gini coefficient of 0.42 manifest in varying education outcomes? Using mathematics test score data, I compare multiple Bayesian models handling heavy-tailed data.</p>
                                 <p class="project-methods"><strong>Methods:</strong> Bayesian robust regression • Likelihood Comparison • Reparameterization • NUTS Sampler • Hierarchical modeling • Posterior inference on SES effects</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Python | PyMC • Arviz</span>
                             <a href="project-education-inequality.pdf" class="text-link" target="_blank">Read Report</a>
                             <a href="https://github.com/fabiansteinmetz/research-portfolio/blob/main/regression.ipynb" class="text-link">View Code</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/stolperstein.jpg" alt="Stolperstein Image" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>Stolpersteine and German National Identity</h3>
                                 <p class="project-tagline">Essay on how small memorial stones shape German national identity.</p>
-                                <p class="project-tags"><span class="institution">Minerva University</span> <span class="skills">Thesis-driven writing · History</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Minerva University</span> <span class="skills">Thesis-driven writing · History</span></p>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/stolperstein.jpg" alt="Stolperstein Image" class="project-img" loading="lazy">
+                                <div>
                                 <p>In this short argumentative essay, I explore the role of a unique form of collective commemoration in shaping German national identity. "Like every memorial, they tell a story about what a country appreciates, honors,
 and celebrates. Unlike every memorial, however, they are small, inconspicuous, and deeply woven into German urban architecture."</p>
                                 <p class="project-methods"><strong>Methods:</strong> Thesis-Driven Writing • Identity • Context •  History • Essay</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Essay</span>
                             <a href="MC_Assignment_Rhodes.pdf" class="text-link" target="_blank">Read Essay</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <article class="project">
-                    <img src="images/sql.png" alt="SQL FSM Diagram" class="project-img" loading="lazy">
                     <div class="project-body">
                         <details>
                             <summary>
                                 <h3>SQL to CSV Streaming Converter</h3>
                                 <p class="project-tagline">Memory-efficient parser that turns 5GB+ SQL dumps into CSV files.</p>
-                                <p class="project-tags"><span class="institution">Alpha Sophia</span> <span class="skills">Streaming parser · Regex · Batch processing</span></p>
+                                <div class="project-tags">
+                                    <p><span class="institution">Alpha Sophia</span> <span class="skills">Streaming parser · Batch processing</span></p>
+                                <ul class="stack" aria-label="Tech stack"><li>Python</li><li>Regex</li><li>XML</li></ul>
+                                </div>
                             </summary>
                             <div class="project-more">
+                    <img src="images/sql.png" alt="SQL FSM Diagram" class="project-img" loading="lazy">
+                                <div>
                                 <p>Developed a memory-efficient streaming parser converting large (5GB+) SQL dumps (.sql suffix) into csv-files. Handled multi-line inserts and dynamic quoting while batch-processing for higher memory-efficiency.</p>
                                 <p class="project-methods"><strong>Methods:</strong> Streaming architecture • SQL Dump • Regex-based pattern matching • Batch processing • Memory complexity optimization</p>
-                            </div>
-                        </details>
                         <div class="project-foot">
-                            <span class="project-meta">Python • XML | regex</span>
                             <a href="https://github.com/fabiansteinmetz/sql-to-csv-converter/blob/main/final_pipeline.py" class="text-link">View Code</a>
                         </div>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </article>
                 <!--
@@ -1105,6 +1193,12 @@ and celebrates. Unlike every memorial, however, they are small, inconspicuous, a
 
     </div>
 
+    <!-- Filled in by the script when a featured project is opened -->
+    <dialog class="viewer" aria-labelledby="viewer-title">
+        <button type="button" class="viewer-close" aria-label="Close">&times;</button>
+        <div class="viewer-content"></div>
+    </dialog>
+
     <script>
         // Tabs: show one section at a time. Projects is the default.
         const tabs = [...document.querySelectorAll('.tab')];
@@ -1133,11 +1227,81 @@ and celebrates. Unlike every memorial, however, they are small, inconspicuous, a
             }
         }));
 
-        // Clicking a project's image opens it too
-        document.querySelectorAll('.project-img').forEach(img => img.addEventListener('click', () => {
-            const d = img.parentElement.querySelector('details');
-            d.open = !d.open;
-        }));
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        const ease = 'cubic-bezier(0.25, 0.8, 0.3, 1)';
+        const time = ms => calm.matches ? 0 : ms;
+
+        // Featured projects open in a window on top, so nothing on the page moves
+        const viewer = document.querySelector('.viewer');
+        const content = viewer.querySelector('.viewer-content');
+        let card;
+
+        // Where the window should appear to grow from: the card's image
+        function fromCard() {
+            const a = card.getBoundingClientRect(), b = viewer.getBoundingClientRect();
+            const x = a.left + a.width / 2 - (b.left + b.width / 2);
+            const y = a.top + a.height / 2 - (b.top + b.height / 2);
+            return { transform: `translate(${x}px, ${y}px) scale(${a.width / b.width})`, opacity: 0 };
+        }
+
+        function openViewer(project) {
+            card = project.querySelector('.project-img');
+            const text = document.createElement('div');
+            text.className = 'viewer-text';
+            for (const part of ['h3', '.project-tagline', '.project-tags', '.project-more', '.project-foot']) {
+                text.append(project.querySelector(part).cloneNode(true));
+            }
+            text.querySelector('h3').id = 'viewer-title';
+            content.replaceChildren(card.cloneNode(), text);
+            viewer.classList.remove('closing');
+            // Keep the page still behind the window, without a jump where the scrollbar was
+            const page = document.documentElement;
+            const bar = innerWidth - page.clientWidth;
+            page.style.overflow = 'hidden';
+            page.style.paddingRight = bar + 'px';
+            viewer.showModal();
+            viewer.scrollTop = 0;
+            viewer.animate([fromCard(), { transform: 'none', opacity: 1 }], { duration: time(500), easing: ease });
+        }
+
+        function closeViewer() {
+            if (viewer.classList.contains('closing')) return;
+            viewer.classList.add('closing');
+            viewer.animate([{ transform: 'none', opacity: 1 }, fromCard()], { duration: time(320), easing: ease, fill: 'forwards' })
+                .onfinish = e => { viewer.close(); e.target.cancel(); };
+        }
+
+        viewer.addEventListener('close', () => {
+            document.documentElement.style.overflow = '';
+            document.documentElement.style.paddingRight = '';
+        });
+        viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
+        viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+        viewer.addEventListener('cancel', e => { e.preventDefault(); closeViewer(); });
+
+        document.querySelectorAll('.featured').forEach(project => {
+            const open = e => { e.preventDefault(); openViewer(project); };
+            project.querySelector('summary').setAttribute('aria-haspopup', 'dialog');
+            project.querySelector('summary').addEventListener('click', open);
+            project.querySelector('.project-img').addEventListener('click', open);
+        });
+
+        // The other projects unfold smoothly in place
+        document.querySelectorAll('.project:not(.featured) details').forEach(d => {
+            const summary = d.querySelector('summary');
+            let running;
+            summary.addEventListener('click', e => {
+                e.preventDefault();
+                const start = d.offsetHeight;
+                const opening = !d.classList.contains('expanded');
+                if (running) running.cancel();
+                d.open = true;
+                d.classList.toggle('expanded', opening);
+                const end = opening ? d.offsetHeight : summary.offsetHeight;
+                running = d.animate({ height: [start + 'px', end + 'px'] }, { duration: time(450), easing: ease });
+                running.onfinish = () => { d.open = opening; running = null; };
+            });
+        });
 
         window.addEventListener('popstate', () => show(location.hash));
         show(location.hash);
