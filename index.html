@@ -747,6 +747,11 @@
         }
     </style>
     <script>document.documentElement.classList.add("js");</script>
+    <!-- KaTeX: write math in the text as $...$ and it is rendered on load -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
 </head>
 <body>
     <div class="container" id="top">
@@ -762,7 +767,7 @@
                     <p class="role-title">Statistics, Data Science &amp; Math Undergraduate | Minerva University</p>
             <div class="bio-content">
                 <p>
-                    I am a <strong>Statistics &amp; Data Science</strong> and <strong>Mathematics</strong> senior at Minerva University in San Francisco. I'm interested in the mathematical foundations and applications of Bayesian statistics, Machine Learning, and Monte Carlo Methods, and have been exploring them at <a href="https://www.alphasophia.com/about">Alpha Sophia</a>, <a href="https://www.minerva.edu/">Minerva</a>, <a href="https://www.ntu.edu.tw/english/">NTU</a>, and <a href="https://home.cern/science/computing">CERN</a>!
+                    I am a <strong>Statistics &amp; Data Science</strong> and <strong>Mathematics</strong> senior at Minerva University in San Francisco. I'm interested in the mathematical foundations and applications of Bayesian statistics, Machine Learning, and Monte Carlo Methods, and have been exploring them at <a href="https://www.alphasophia.com/about">Alpha Sophia</a>, <a href="https://www.minerva.edu/">Minerva</a>, <a href="https://www.ntu.edu.tw/english/">NTU</a>, and <a href="https://home.cern/science/computing">CERN</a>. Currently, I am looking for academic and industry opportunities in the realm of applied statistics, mathematical modeling, and ML!
                 </p>
             </div>
                 </div>
@@ -794,8 +799,7 @@
                                 </div>
                             </summary>
                             <div class="project-more">
-                                <p>For my thesis, I am investigating wetting dynamics using molecular dynamics simulations in NAMD. By measuring various molecular-scale observables, I aim  to develop a continuum
-description of the wetting process and compare it with continuum-mechanics simulations.</p>
+                                <p>We investigate the wetting dynamics of an N-methyl-2-pyrrolidone (NMP, $\mathrm{C_5H_9NO}$) droplet on graphene using molecular dynamics simulations in NAMD. NMP’s relatively low surface tension and strong spreading tendency make it a useful liquid for studying wetting on carbon-based surfaces. Using periodic boundary conditions to approximate an effectively infinite graphene sheet, we will measure the evolution of the wetted area, contact angle, and liquid–vapor interface position. These molecular-scale observables will be used to develop a continuum description of the wetting process and compare it with continuum-mechanics simulations.</p>
                                 <p class="project-methods"><strong>Methods:</strong> Molecular Dynamics • Interfacial Modeling • Monte Carlo • GPUs</p>
                             </div>
                         </details>
@@ -819,7 +823,7 @@ description of the wetting process and compare it with continuum-mechanics simul
                                 </div>
                             </summary>
                             <div class="project-more">
-                                <p>I'm modeling muon beam dynamics and material interactions for fixed-target experiments in CERN's BE-EA-LE section for efficient beam optics analysis. All results are benchmarked against BDSIM, and save two orders of magnitude in wall time.</p>
+                                <p>We present a fast simulation model for the $\mu^+$ halo in high-energy muon beams, explored in the context of the M2 beamline in the North Experimental Area of CERN. The model is implemented in the Python-based Xsuite framework and combines particle tracking through magnetic field maps with a simplified description of particle-material interactions. The resulting distributions of particle position, angle, momentum, and energy are benchmarked against BDSIM, which provides a full-physics reference through its integration with Geant4. The aim is to create approximate models of relevant beam halo features in a shorter amount of time, comparable with the HALO (1974) program that is no longer maintained.</p>
                                 <p class="project-methods"><strong>Methods:</strong>  Monte Carlo • OOP • Boris Integration • Accelerator Physics • C++ • Benchmarking</p>
                             </div>
                         </details>
